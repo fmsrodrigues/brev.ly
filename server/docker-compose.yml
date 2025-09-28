@@ -1,0 +1,42 @@
+services:
+  # app:
+  #   build: .
+  #   container_name: brevly-server
+  #   depends_on:
+  #     - db
+  #   ports:
+  #     - 3000:3333
+  #   environment:
+  #     - CLOUDFLARE_ACCESS_KEY_ID=$CLOUDFLARE_ACCESS_KEY_ID
+  #     - CLOUDFLARE_SECRET_ACCESS_KEY=$CLOUDFLARE_SECRET_ACCESS_KEY
+  #     - CLOUDFLARE_BUCKET=$CLOUDFLARE_BUCKET
+  #     - CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID
+  #     - CLOUDFLARE_PUBLIC_URL=$CLOUDFLARE_PUBLIC_URL
+  #     - DATABASE_URL=$DATABASE_URL
+  #   networks:
+  #     - server
+
+  db:
+    image: bitnami/postgresql:latest
+    container_name: postgres
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      - POSTGRES_USER=docker
+      - POSTGRES_PASSWORD=docker
+      - POSTGRES_DB=brevly
+    volumes:
+      - './docker:/docker-entrypoint-initdb.d'
+    networks:
+      - server
+      - db
+
+volumes:
+  db:
+
+
+networks:
+  server:
+  db:
